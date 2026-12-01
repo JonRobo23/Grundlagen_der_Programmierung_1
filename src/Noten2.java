@@ -1,4 +1,5 @@
 import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 
 
@@ -8,7 +9,7 @@ public class Noten2 {
     }
 
     public static int getMode(Scanner input) {
-        System.out.println("Was wollen Sie machen? ");
+        System.out.println("\n\nWas wollen Sie machen? ");
         System.out.println("0 - Beendet das Programm");
         System.out.println("1 - Speichert eine Note");
         System.out.println("2 - Note von einem Studierenden abrufen");
@@ -30,8 +31,19 @@ public class Noten2 {
     }
 
     public static void print_grades(HashMap<String, Double> grades) {
-        // for (int i = 0; i <)a
+        System.out.println();
+        for (Map.Entry<String, Double> entry : grades.entrySet()) {
+            System.out.printf("Matrikelnummer: %s hat die Note %f\n", entry.getKey(), entry.getValue());
+        }
 
+    }
+
+    public static double getGradeSave(HashMap <String, Double> grades, String matriculationNumber) {
+        if (grades.containsKey(matriculationNumber)) {
+            return grades.get(matriculationNumber);
+        }
+        System.out.printf("Fehler: Die Matrikelnummer %s existiert nicht\n", matriculationNumber);
+        return -1.0;
     }
 
 
@@ -41,7 +53,7 @@ public class Noten2 {
 
         boolean isEnd = false;
         while (!isEnd) {
-            System.out.println(grades);
+            print_grades(grades);
             int mode = getMode(input);
 
             if (mode == 0) {
@@ -49,6 +61,13 @@ public class Noten2 {
             } else if (mode == 1 || mode == 4) {
                 String id = get_id(input);
                 double grade = get_grade(input);
+                if (mode == 1 && grades.containsKey(id)) {
+                    System.out.printf("Fehler: Matrikelnummer %s existiert schon\n", id);
+                    continue;
+                } else if (mode == 4 && !grades.containsKey(id)) {
+                    System.out.printf("Fehler: die Matrikelnummer %s existiert noch nicht\n", id);
+                    continue;
+                }
                 grades.put(id, grade);
             } else if (mode == 2) {
                 String id = get_id(input);
@@ -66,6 +85,5 @@ public class Noten2 {
             }
         }
 
-        System.out.printf("%f\n", grades.get("Student1"));
     }
 }
