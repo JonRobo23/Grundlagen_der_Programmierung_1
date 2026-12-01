@@ -5,6 +5,7 @@ public class BubbleSort {
     public static int[] sort(int[] list) {
 
         boolean isSorted = false;
+        int counter = 0;
         while (!isSorted) {
             isSorted = true;
             for (int i = 0; i < list.length - 1; i++) {
@@ -14,8 +15,10 @@ public class BubbleSort {
                     list[i+1] = number;
                     isSorted = false;
                 }
+                counter++;
             }
         }
+        System.out.println(counter);
         return list;
     }
 
